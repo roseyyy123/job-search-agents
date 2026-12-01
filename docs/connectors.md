@@ -6,6 +6,6 @@
 | application-packet | Notion, web fetch, file access or Google Drive and Docs for the resume copy | none |
 | application-followup-nudges | Notion, Gmail (drafts) | Claude in Chrome for LinkedIn messages |
 | interview-prep-autoprep | Google Calendar, Notion, context folder | Gmail |
-| morning-planner | Notion (tracker), Google Calendar, Gmail (drafts) | A Notion tasks database |
+| morning-planner | Notion (tracker), Google Calendar, Gmail (read, plus follow-up drafts), file access | Claude in Chrome for LinkedIn messages (opening a thread marks it read); macOS Messages database with Full Disk Access for texts |
 
 All Gmail use is drafts only. Nothing in this repo sends.

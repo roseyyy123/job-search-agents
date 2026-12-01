@@ -16,22 +16,22 @@ Someone comfortable setting up scheduled tasks and connectors in an assistant su
 |---|---|---|
 | [daily-job-run](skills/daily-job-run/SKILL.md) | Weekday mornings | Sweeps Greenhouse, Workday, Ashby, Eightfold and browser-only careers sites; dedups against a ledger; ranks; verifies pay; drafts outreach and materials; updates the tracker |
 | [application-packet](skills/application-packet/SKILL.md) | When you ask | One posting: fit check, requirements map, tailored resume copy, cover letter, warm path, tracker row |
-| [application-followup-nudges](skills/application-followup-nudges/SKILL.md) | Mon and Thu | Finds stale applications, half-finished ones and closing deadlines; drafts follow-ups |
+| [application-followup-nudges](skills/application-followup-nudges/SKILL.md) | Mon and Thu | Finds stale applications, half-finished ones and closing deadlines; drafts follow-ups. The morning planner does this too, so run one or the other |
 | [interview-prep-autoprep](skills/interview-prep-autoprep/SKILL.md) | Daily, late afternoon | If tomorrow has an interview, builds a prep packet from your story bank |
-| [morning-planner](skills/morning-planner/SKILL.md) | Daily, early | The day's job-search to-dos, prep and calendar, as an email draft |
+| [morning-planner](skills/morning-planner/SKILL.md) | Daily, early | One file for the day: calendar, pipeline in priority buckets, follow-up drafts, replies owed across mail, LinkedIn and texts, and life admin |
 
 Also: `templates/` (blank context files and the tracker schema), `examples/` (made-up output), `docs/`, and `optional/career-record/` (a structured record of your career with a permission model, if you want stricter control over what agents may say about you).
 
 ```
                  your context folder (private, outside the repo)
-           about-me · current-focus · work-preferences · writing-voice
+           about-me · current-focus · work-preferences · writing-voice · life-admin
            search-queries · story bank · ledger · greenhouse tokens
                                    │
   job boards ──▶ daily-job-run ──▶ Notion tracker ◀── application-packet
                       │                 │
                       ▼                 ├──▶ followup-nudges ──▶ Gmail drafts
               run file + drafts         └──▶ interview-prep ◀── Google Calendar
-                                                      morning-planner ──▶ Gmail draft
+                                    morning-planner ──▶ daily planner file + follow-up drafts
 ```
 
 ## Set up your fork
@@ -54,7 +54,6 @@ Also: `templates/` (blank context files and the tracker schema), `examples/` (ma
 | `{TRACKER_DB_ID}` | Your Notion tracker database |
 | `{COMP_FLOOR}`, `{COMP_TARGET}`, `{BASE_MINIMUM}` | Your pay floor, target and minimum base (kept private; used only to rank) |
 | `{LEADERSHIP_RESUME_PATH}`, `{IC_RESUME_PATH}` | Your base resumes for manager and individual contributor roles |
-| `{NOTION_TASKS_DB_ID}` | Optional personal tasks database for the morning planner |
 
 ## Known gaps
 
