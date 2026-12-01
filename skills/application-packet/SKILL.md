@@ -13,7 +13,7 @@ STEP 0 — Don't build a second packet.
 
 STEP 1 — Load context.
 - {CONTEXT_DIR}/current-focus.md, about-me.md, work-preferences.md, writing-voice.md, interview-story-bank.md.
-- The base resume: {LEADERSHIP_RESUME_PATH} for people-leadership roles, {IC_RESUME_PATH} for senior-IC roles.
+- The baseline resume, {BASE_RESUME}, read fresh (comments included). Keep its scope lines as scope, never as claimed titles.
 
 STEP 2 — Read the posting on the employer's own site.
 - Open the req on the employer's careers site or ATS, not an aggregator copy. If it doesn't resolve, mark the row `Closed` and stop.

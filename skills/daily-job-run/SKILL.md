@@ -81,7 +81,22 @@ Generate 100–200 candidate Greenhouse tokens for target-metro mid-size compani
 
 Aggregators block server-side requests aggressively; 403 after roughly one request is typical. **That block applies to code, not to a logged-in browser.** Move aggregator work to Phase B. Note the trap: aggregator *keyword search* is close to useless at senior levels; the *personalized feed* is the part that works.
 
-### 2d. When a source fails: escalate, do not skip
+### 2d. Optional: a market-wide index
+
+A token list can only check companies someone named. A hosted index of employer ATS boards, filtered by role instead of by company, can find the rest. If you add one:
+
+1. **Run it in a cloud workspace,** not on a laptop shell with a short command timeout; one sweep can take minutes.
+2. **Keep its API key in a secrets file outside the repo.** Never print, log, copy or quote it. Don't edit the tool's config during a run; propose search-term changes in the run file instead.
+3. **Use the same normalizer for its output** as for the ledger, so every result carries a URL key, a company+title key and its ledger status (null means net-new).
+4. **Treat its results exactly like 2a output:** same exclusion set, same hard drops, same ranking. The index's own score only orders its digest and is not a filter, and any salary it extracts is never a verified band.
+5. **Every result gets a ledger line,** with the source and track in `note`.
+6. **Failures:** a missing or malformed key file gets one line and the run carries on; a failed track is named. A track returning 0 rows two runs in a row is a failure to investigate, not a quiet day.
+
+**Know the index's gaps.** Some employers won't be in it, and leadership titles outside your search terms will fall through. Keep a browser pass for those, and list them in `search-queries.md`.
+
+**Shadow it before you trust it.** For the first week, run it alongside the 2a sweep and add a comparison to the run file: rows per track and source mix; roles that cleared the hard drops found by the index only, by 2a only, and by both; for each 2a-only find, why the index missed it; and any index find at a company not on your token list or tenant table. That last count is the discovery number that matters.
+
+### 2e. When a source fails: escalate, do not skip
 
 **A failing query is a task, not a status line.** One board reported "failed" for two weeks; the path was simply wrong and one browser network trace found it in minutes.
 
@@ -150,6 +165,8 @@ Orphaned shortlists compete on the same criteria as fresh finds. A role already 
 
 Open each shortlisted posting **on the employer's own career site** and verify the comp band against the live page. **Never carry a band over from a search snippet or an aggregator.** A role whose req cannot be found on the employer's own site is a near-miss, not a pick.
 
+Also check LinkedIn's "Jobs where you'd be a top applicant" view while you're signed in; it surfaces roles the sweep may not.
+
 Capture per role: title, company, team, level, IC/manager, location, **work arrangement and required office metro**, verified comp, deadline, direct link, why it fits, watch-outs.
 
 **Verify the arrangement at the same time as the band.** A role that passed the geography screen on a snippet and turns out hybrid in a third metro gets dropped here, not carried into the picks.
@@ -185,7 +202,9 @@ Per pick, people search filtered to that company, 1st + 2nd degree. Surface refe
 
 ## STEP 6 — Materials for the strongest pick
 
-Tailored resume summary plus reworded bullets, and a short cover letter in your voice per `writing-voice.md`. Use `{IC_RESUME_PATH}` for senior-IC roles and `{LEADERSHIP_RESUME_PATH}` for Director+.
+Tailored resume summary plus reworded bullets, and a short cover letter in your voice per `writing-voice.md`. **Start from one baseline resume, `{BASE_RESUME}`, for every role, IC or Director+.** Read it fresh each run, comments included, since you edit it directly, and never edit the baseline from the daily run. List superseded resume versions in `about-me.md` so the run never picks one up.
+
+If your baseline carries a scope line under a role (for example "Director-level scope"), keep that scope language when tailoring, and **never turn a scope line into a claimed title.** When you have confirmed a figure (a lift, a cost saving), quote only the confirmed version; record retired figures in `about-me.md` so they never come back.
 
 **If a cover letter for the pick already exists, say so and note what needs updating rather than writing a second one.**
 

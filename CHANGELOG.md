@@ -8,6 +8,8 @@
 - **Docs added:** operating rules, privacy, connectors, and a memo on why this is open source rather than a product.
 - **Optional career record** schema and story intake questions, in `optional/career-record/`.
 - **Morning planner replaced with the live version.** It reads only the Notion tracker, absorbs the follow-up nudges (run one or the other), sorts the pipeline into six priority buckets, reads LinkedIn messages and texts for replies owed, tracks life admin from a new `templates/life-admin.md` register, and saves a markdown file instead of emailing itself. The Sheet placeholders are gone.
+- **Daily run brought up to the live version.** One baseline resume for every role (`{BASE_RESUME}` replaces the separate leadership and IC resumes), with scope lines kept as scope and only confirmed figures quoted. New optional Step 2d for a market-wide job index, with a shadow-week comparison before you trust it. Checks LinkedIn's top-applicant view during verification.
+- **Interview prep brought up to the live version.** Takes today and tomorrow from your local clock, not the session's UTC date; also catches follow-ups booked late the same afternoon; spots interviews from the organizer's domain, not only the title; can treat a Google Doc as the loop's source of truth and append dated updates to it instead of writing a packet; reads company- and recruiter-supplied prep material first; adds a values summary and a round-by-round map; never creates Gmail drafts.
 - **No model pin.** The daily run no longer names a model; use whichever your assistant runs.
 
 ## 2026-11-25: live skills published
