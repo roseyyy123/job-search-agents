@@ -1,0 +1,14 @@
+# Your personal context never belongs in a fork. Keep it outside the repo.
+context/
+Context/
+*.jsonl
+ledger-index*.json
+greenhouse-tokens.json
+*token*
+!templates/greenhouse-tokens.example.json
+*.csv
+resumes/
+packets/
+runs/
+.env
+.DS_Store
