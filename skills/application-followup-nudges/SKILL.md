@@ -1,8 +1,10 @@
 ---
 name: application-followup-nudges
-description: "Mon & Thu 8am: find stale applications, half-finished applications and closing deadlines, and draft friendly follow-up notes (drafts only)."
+description: "Optional standalone. Mon & Thu 8am: find stale applications, half-finished applications and closing deadlines, and draft friendly follow-up notes (drafts only)."
 # suggested cron: 0 8 * * 1,4
 ---
+
+> Optional. If your daily planner includes `planner-blocks/follow-up-nudges.md` (or you run `skills/morning-planner`), don't schedule this too, or one row gets two drafts.
 
 Scan {YOUR_NAME}'s job applications for staleness and draft friendly follow-up nudges. Run autonomously. Drafts only: never send, apply, or message anyone. Timezone: {TIMEZONE}.
 

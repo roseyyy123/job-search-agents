@@ -1,6 +1,8 @@
 # Job search agents
 
-A set of agents that run a senior job search inside your own AI assistant: they sweep company job boards every weekday, rank what they find against your criteria, check level and pay on the employer's own page, draft tailored materials and follow-ups, and prep you for tomorrow's interviews.
+Job search instructions that fit into the AI assistant you already use. The core is a few short [planner blocks](planner-blocks/README.md) you paste into whatever daily planner agent you run now. They add your job pipeline, follow-up drafts, tomorrow's interviews and the replies you owe to the plan you already read each morning.
+
+Behind them sit two heavier agents that run on their own schedule: a weekday job-board sweep that ranks roles and checks level and pay on the employer's own page, and an interview prep agent that builds a packet the evening before.
 
 They draft only. Nothing here applies, submits, sends or messages anyone. You read every draft and do the sending yourself.
 
@@ -12,13 +14,17 @@ Someone comfortable setting up scheduled tasks and connectors in an assistant su
 
 ## What's here
 
+**Start here: [planner blocks](planner-blocks/README.md).** Shared rules plus four blocks (job pipeline, follow-up nudges, interview check, replies owed), each a few lines you paste into your own planner.
+
+**Agents that run on their own:**
+
 | Agent | When it runs | What it does |
 |---|---|---|
 | [daily-job-run](skills/daily-job-run/SKILL.md) | Weekday mornings | Sweeps Greenhouse, Workday, Ashby, Eightfold and browser-only careers sites; dedups against a ledger; ranks; verifies pay; drafts outreach and materials; updates the tracker |
 | [application-packet](skills/application-packet/SKILL.md) | When you ask | One posting: fit check, requirements map, tailored resume copy, cover letter, warm path, tracker row |
-| [application-followup-nudges](skills/application-followup-nudges/SKILL.md) | Mon and Thu | Finds stale applications, half-finished ones and closing deadlines; drafts follow-ups. The morning planner does this too, so run one or the other |
+| [application-followup-nudges](skills/application-followup-nudges/SKILL.md) | Optional, Mon and Thu | The nudges block as a standalone agent, for people with no daily planner. Don't run both |
 | [interview-prep-autoprep](skills/interview-prep-autoprep/SKILL.md) | Daily, late afternoon | If tomorrow has an interview, builds a prep packet from your story bank |
-| [morning-planner](skills/morning-planner/SKILL.md) | Daily, early | One file for the day: calendar, pipeline in priority buckets, follow-up drafts, replies owed across mail, LinkedIn and texts, and life admin |
+| [morning-planner](skills/morning-planner/SKILL.md) | Optional, daily | A complete planner with every block nested, plus life admin, if you don't have one yet |
 
 Also: `templates/` (blank context files and the tracker schema), `examples/` (made-up output), `docs/`, and `optional/career-record/` (a structured record of your career with a permission model, if you want stricter control over what agents may say about you).
 
@@ -40,9 +46,10 @@ Also: `templates/` (blank context files and the tracker schema), `examples/` (ma
 2. **Fill in the templates.** Copy everything in `templates/` into `{CONTEXT_DIR}` and complete them: who you are, what you want now (level, pay floor and target, geography), how you work, how you write, which boards to sweep, and your story bank. `optional/career-record/story-intake.md` speeds up the story bank.
 3. **Make the tracker.** Create a Notion database from [templates/tracker-schema.md](templates/tracker-schema.md), with the Status values and Phase formula exactly as written. Note its ID.
 4. **Connect your tools.** See [docs/connectors.md](docs/connectors.md). Notion, Gmail, Google Calendar and file access cover the core.
-5. **Replace the placeholders** in each SKILL.md with your values. They are listed below.
-6. **Schedule the agents** as recurring tasks at the times in the table, in your time zone. Run the application packet on demand.
-7. **Run each one by hand first.** Read the run file and drafts. Check that the coverage numbers in the daily run match what the boards report before you trust it.
+5. **Add the planner blocks to your daily planner.** Paste the shared rules once and the blocks you want, as [planner-blocks/README.md](planner-blocks/README.md) describes. No planner yet? Schedule `skills/morning-planner` instead.
+6. **Replace the placeholders** in the blocks and each SKILL.md with your values. They are listed below.
+7. **Schedule the daily job run and interview prep** as recurring tasks, in your time zone. Run the application packet on demand.
+8. **Run each one by hand first.** Read the run file and drafts. Check that the coverage numbers in the daily run match what the boards report before you trust it.
 
 ## Placeholders
 

@@ -3,6 +3,7 @@
 ## 2026-12-01: released as job-search-agents
 
 - **New home.** The agents now live in this repository, started fresh with templates and placeholders only.
+- **Planner blocks.** The main way to use this repo: shared rules plus four short blocks (job pipeline, follow-up nudges, interview check, replies owed) you paste into the daily planner you already run. The morning planner and the standalone follow-up nudges agent are now optional.
 - **New agent: application-packet.** Builds one tailored packet on request: fit check against level, geography and pay, a requirements map that names gaps instead of inventing qualifications, tailored resume copy, cover letter, warm path, and a tracker row. Drafts only.
 - **Tracker schema** is written out in `templates/tracker-schema.md`, including the Status vocabulary and Phase formula.
 - **Docs added:** operating rules, privacy, connectors, and a memo on why this is open source rather than a product.
