@@ -7,6 +7,7 @@
 - **Tracker schema** is written out in `templates/tracker-schema.md`, including the Status vocabulary and Phase formula.
 - **Docs added:** operating rules, privacy, connectors, and a memo on why this is open source rather than a product.
 - **Optional career record** schema and story intake questions, in `optional/career-record/`.
+- **Morning planner reads only the Notion tracker.** It no longer opens the Google Sheet through the browser, so `{TRACKER_SHEET_ID}` and `{TRACKER_TAB_GID}` are gone. It now also lists half-finished applications and closing deadlines, and uses the live Status names.
 - **No model pin.** The daily run no longer names a model; use whichever your assistant runs.
 
 ## 2026-11-25: live skills published

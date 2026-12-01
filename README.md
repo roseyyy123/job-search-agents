@@ -55,11 +55,9 @@ Also: `templates/` (blank context files and the tracker schema), `examples/` (ma
 | `{COMP_FLOOR}`, `{COMP_TARGET}`, `{BASE_MINIMUM}` | Your pay floor, target and minimum base (kept private; used only to rank) |
 | `{LEADERSHIP_RESUME_PATH}`, `{IC_RESUME_PATH}` | Your base resumes for manager and individual contributor roles |
 | `{NOTION_TASKS_DB_ID}` | Optional personal tasks database for the morning planner |
-| `{TRACKER_SHEET_ID}`, `{TRACKER_TAB_GID}` | Only for the morning planner, until it moves to Notion |
 
 ## Known gaps
 
-- The morning planner still reads a Google Sheet tracker; the other agents use Notion.
 - No hosted job index is included. The daily run calls public ATS endpoints and uses a browser for the rest. You can add an index of your own; keep its key out of the repo.
 - The skills assume one role family (technical program management) and senior levels. Change the queries and ranking in your context files for other searches.
 

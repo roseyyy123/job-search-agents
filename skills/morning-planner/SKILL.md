@@ -15,12 +15,17 @@ STEP 1 — Load context (read and follow):
 STEP 2 — Gather the day's inputs:
 a) Calendar: use the Google Calendar MCP. List today's events on the primary calendar ({YOUR_EMAIL}) and any other calendars the user owns. Capture timed commitments (appointments, errands, calls). Also pull tomorrow's events so the planner can flag prep needed.
 b) Personal tasks: use the Notion MCP. Read the personal tasks database (id {NOTION_TASKS_DB_ID}). Surface open/incomplete items, especially anything due today or overdue. Note due dates. (Skip this step if Notion isn't connected.)
-c) Job search: read the jobs tab (gid={TRACKER_TAB_GID}) of the job search tracker (Google Sheet id {TRACKER_SHEET_ID}) via the Claude in Chrome extension. Fetch the gviz CSV in-page (/gviz/tq?tqx=out:csv&gid={TRACKER_TAB_GID}&cachebuster, credentials include, no-store cache). Identify: rows with Status "Interviews" (active interview processes — what's the next step), rows "Ready to Apply" (queued to apply), and applications that may need follow-up. IMPORTANT no-go rule: ignore any row whose column H Status is not "Applied", "Ready to Apply", or "Interviews" (e.g., "Not Interested", "Passed on me" are closed).
+c) Job search: read the pipeline from the Notion tracker only. Query the tracker data source `{TRACKER_DB_ID}` with `notion-query-data-sources`. Do not read any spreadsheet or older tracker; the Notion tracker is the single source of truth. Relevant properties: Role (title), Company, Status, Phase, Job URL, Deadline, Next Action, Warm Path, Notes, Date Applied. Status is a closed vocabulary; use the live list in `current-focus.md` and match it exactly (the template set is in `templates/tracker-schema.md`). Identify:
+   - **Active processes:** Status "Recruiter Screen", "Interviewing" or "Offer", with the next step from Next Action.
+   - **Half-finished applications:** Status "Applying (Reviewed)", with how long each has sat.
+   - **Apply queue:** Status "Ready to Apply", soonest Deadline first; flag any Deadline inside the next 10 days.
+   - **Follow-ups due:** Status "Applied" with Date Applied 7+ days ago and no sign of movement.
+   IMPORTANT no-go rule: ignore every row in a closed status (for example "Rejected", "Not Interested", "Passed on me", "Closed", "Accepted"), and never re-surface one. If the tracker can't be read, say so in the planner instead of guessing.
 d) Any other open personal/admin threads found in the tasks database or recent context.
 
 STEP 3 — Build the planner. One tight, scannable email in {YOUR_NAME}'s voice. Suggested sections, in this order:
 1. Today at a glance (timed calendar items in chronological order, with times).
-2. Job search to-dos (interviews in progress + their next step; anything Ready to Apply worth acting on today; follow-ups due).
+2. Job search to-dos (active processes and their next step; half-finished applications; anything Ready to Apply worth acting on today, closing deadlines first; follow-ups due).
 3. Interview prep needed (if an interview is on the calendar today or tomorrow, name it and the prep to do; point to any prep packet already saved in {PROJECTS_DIR}/).
 4. Life & admin (personal tasks: errands, appointments; flag overdue).
 5. Other open threads (if any).

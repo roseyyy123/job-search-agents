@@ -6,8 +6,6 @@
 | application-packet | Notion, web fetch, file access or Google Drive and Docs for the resume copy | none |
 | application-followup-nudges | Notion, Gmail (drafts) | Claude in Chrome for LinkedIn messages |
 | interview-prep-autoprep | Google Calendar, Notion, context folder | Gmail |
-| morning-planner | Google Calendar, Gmail (drafts) | A Notion tasks database |
-
-The morning planner still reads a Google Sheet tracker (`{TRACKER_SHEET_ID}`, `{TRACKER_TAB_GID}`). Moving it to the Notion tracker is the next change; until then, treat it as optional.
+| morning-planner | Notion (tracker), Google Calendar, Gmail (drafts) | A Notion tasks database |
 
 All Gmail use is drafts only. Nothing in this repo sends.
