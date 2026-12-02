@@ -30,7 +30,7 @@ Someone comfortable setting up scheduled tasks and connectors in an assistant su
 | [interview-prep-autoprep](skills/interview-prep-autoprep/SKILL.md) | Daily, late afternoon | If tomorrow has an interview, builds a prep packet from your story bank |
 | [morning-planner](skills/morning-planner/SKILL.md) | Optional, daily | A complete planner with every block nested, plus life admin, if you don't have one yet |
 
-Also: `templates/` (blank context files and the tracker schema), `examples/` (made-up output), `docs/`, `tools/` (the canonical normalizer, add-ons that run [jobsweep](https://github.com/ybendiks/jobsweep) by Yuris Bendiks for the optional market-wide index, and a smaller index script), and `optional/career-record/` (a structured record of your career with a permission model, if you want stricter control over what agents may say about you).
+Also: `templates/` (blank context files and the tracker schema), `examples/` (made-up output), `docs/`, `tools/` (the canonical normalizer; [jobsweep](https://github.com/ybendiks/jobsweep) by Yuris Bendiks, linked at `tools/jobsweep`, with add-ons for the optional market-wide index; and a smaller index script), and `optional/career-record/` (a structured record of your career with a permission model, if you want stricter control over what agents may say about you).
 
 ```
                  your context folder (private, outside the repo)
@@ -52,7 +52,7 @@ Also: `templates/` (blank context files and the tracker schema), `examples/` (ma
 4. **Connect your tools.** See [docs/connectors.md](docs/connectors.md). Notion, Gmail, Google Calendar and file access cover the core.
 5. **Add the planner blocks to your daily planner.** Paste the shared rules once and the blocks you want, as [planner-blocks/README.md](planner-blocks/README.md) describes. No planner yet? Schedule `skills/morning-planner` instead.
 6. **Replace the placeholders** in the blocks and each SKILL.md with your values. They are listed below.
-7. **Optional: add the market-wide index.** Follow [docs/market-index.md](docs/market-index.md) to set up an Apify account, save its token privately, install jobsweep with the add-ons in `tools/jobsweep-addons/`, write your search and turn on step 2d of the daily run.
+7. **Optional: add the market-wide index.** Follow [docs/market-index.md](docs/market-index.md) to set up an Apify account, save its token privately, fetch the linked jobsweep, set up the add-ons in `tools/jobsweep-addons/`, write your search and turn on step 2d of the daily run.
 8. **Schedule the daily job run and interview prep** as recurring tasks, in your time zone. Run the application packet on demand.
 9. **Run each one by hand first.** Read the run file and drafts. Check that the coverage numbers in the daily run match what the boards report before you trust it.
 
@@ -75,4 +75,4 @@ Also: `templates/` (blank context files and the tracker schema), `examples/` (ma
 
 ## License
 
-MIT. See [LICENSE](LICENSE). jobsweep, which the add-ons in `tools/jobsweep-addons/` run, is Yuris Bendiks's work under its own MIT license and isn't included here.
+MIT. See [LICENSE](LICENSE). jobsweep, linked at `tools/jobsweep`, is Yuris Bendiks's work under its own MIT license; the link points to his repo and none of his code is copied here.

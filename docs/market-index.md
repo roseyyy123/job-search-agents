@@ -19,7 +19,7 @@ The index used here is the **Career Site Job Listing API** by Fantastic.jobs, so
 1. **Make an Apify account** at apify.com and open the Career Site Job Listing API actor by fantastic-jobs. Check its current price and inputs there before you rely on the numbers above.
 2. **Get your API token** from Apify's settings (it starts with `apify_api_`).
 3. **Save the token in your private context folder,** never in the fork: `{CONTEXT_DIR}/secrets/apify_token.txt`, containing only the token. On a Mac or Linux, `chmod 600` the file. The repo's `.gitignore` blocks `secrets/` and any file with `token` in its name, but keep the folder outside the repo anyway.
-4. **Set up jobsweep and the wrapper** as `tools/jobsweep-addons/README.md` describes: clone jobsweep outside your fork, copy the starter search to `config.local.yaml` and edit it, then do a dry run.
+4. **Set up jobsweep and the wrapper** as `tools/jobsweep-addons/README.md` describes: fetch the linked `tools/jobsweep` folder, copy the starter search to `{CONTEXT_DIR}/jobsweep/config.local.yaml` and edit it, then do a dry run.
    - Use one track per kind of role. A broad role-family track for your region plus a remote track filtered by experience level (`aiExperienceLevelFilter: ["10+"]`) catches senior roles that hide behind flat titles.
    - `timeRange` of `24h` suits a daily run; the wrapper widens it after a missed day.
    - `locationSearch` takes full names ("California", "United States"), never abbreviations.

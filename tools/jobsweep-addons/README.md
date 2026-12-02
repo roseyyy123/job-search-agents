@@ -1,6 +1,8 @@
 # jobsweep add-ons for the daily job run
 
-[jobsweep](https://github.com/ybendiks/jobsweep) is by Yuris Bendiks, under the MIT license. It reads companies' own career boards through a hosted index, scores what it finds, and keeps a local database and digest. Nothing here changes jobsweep itself. These files wrap it so the daily job run can use its results:
+[jobsweep](https://github.com/ybendiks/jobsweep) is by Yuris Bendiks, under the MIT license. It reads companies' own career boards through a hosted index, scores what it finds, and keeps a local database and digest.
+
+This repo links his repo at `tools/jobsweep` (a git submodule), pinned to a tested version, rather than copying it. Nothing here changes jobsweep itself. These files wrap it so the daily job run can use its results:
 
 | File | What it does |
 |---|---|
@@ -10,27 +12,32 @@
 | `board-discovery/` | Three scripts that rebuild that list from Common Crawl. |
 | `test_daily_sweep.py` | Offline checks for the wrapper. No token or network needed. |
 
-The add-ons were built and tested against jobsweep's first release, commit `aae1a5e` (2026-10-21).
+The linked folder is pinned to jobsweep's first release, commit `aae1a5e` (2026-10-21), which the add-ons were built and tested against.
+
+## Staying in step with jobsweep
+
+`.github/dependabot.yml` has GitHub check his repo daily. When he pushes new commits, Dependabot opens a pull request in your repo that moves `tools/jobsweep` to his latest. Nothing changes until you merge it. Before you do, check out the pull request's branch and run `python3 tools/jobsweep-addons/test_daily_sweep.py` and a dry run.
+
+Dependabot is off in a fresh fork. Turn it on under your fork's **Settings > Code security** if you want these pull requests.
 
 ## Set it up
 
 You need Python 3.9 or later and an Apify account. `docs/market-index.md` explains the cost and when the index is worth it.
 
-1. **Get jobsweep** into a folder outside your fork, and pin the tested version:
+1. **Fetch the linked jobsweep** and its packages, from the top of your fork:
    ```
-   git clone https://github.com/ybendiks/jobsweep {JOBSWEEP_DIR}
-   git -C {JOBSWEEP_DIR} checkout aae1a5e
-   pip install -r {JOBSWEEP_DIR}/requirements.txt
+   git submodule update --init
+   pip install -r tools/jobsweep/requirements.txt
    ```
-   Later versions will likely work. Rerun `test_daily_sweep.py` and a dry run when you move to one.
-2. **Write your search.** Copy `config.local.example.yaml` to `{JOBSWEEP_DIR}/config.local.yaml` and change the titles, region, cities and bonus terms. jobsweep's own `.gitignore` keeps that file, its database and digests out of git. The wrapper refuses to run without it, because jobsweep would otherwise run its shipped example search.
+   (Cloning with `git clone --recurse-submodules` does the first line for you.)
+2. **Write your search** in a private work folder outside the repo, `{CONTEXT_DIR}/jobsweep`. Copy `config.local.example.yaml` there as `config.local.yaml` and change the titles, region, cities and bonus terms. jobsweep's database, digests and the run files land in that folder too, so nothing about your search sits inside the repo. The wrapper refuses to run without `config.local.yaml`, because jobsweep would otherwise run its shipped example search.
 3. **Save your Apify token** in `{CONTEXT_DIR}/secrets/apify_token.txt`, containing only the token (it starts with `apify_api_`). On a Mac or Linux, `chmod 600` it.
 4. **Try a dry run.** It calls the index (a few cents) but writes nothing:
    ```
-   python3 tools/jobsweep-addons/daily_sweep.py --jobsweep-dir {JOBSWEEP_DIR} --token-file {CONTEXT_DIR}/secrets/apify_token.txt --ledger-index {CONTEXT_DIR}/ledger-index.json --dry-run
+   python3 tools/jobsweep-addons/daily_sweep.py --work-dir {CONTEXT_DIR}/jobsweep --token-file {CONTEXT_DIR}/secrets/apify_token.txt --ledger-index {CONTEXT_DIR}/ledger-index.json --dry-run
    ```
-5. **Run it for real once, then audit your terms:** run the same command without `--dry-run`, then `cd {JOBSWEEP_DIR} && python3 jobsweep.py --explain`. (jobsweep finds its database relative to the folder it runs in, so run it from there.) It shows how many stored postings each term matches and flags terms that match nothing or drop too much.
-6. **Turn on step 2d** in the daily job run with the command from step 4, without `--dry-run`. The run reads `{JOBSWEEP_DIR}/runs/jobsweep-YYYY-MM-DD.json`.
+5. **Run it for real once, then audit your terms:** run the same command without `--dry-run`, then `python3 tools/jobsweep-addons/daily_sweep.py --work-dir {CONTEXT_DIR}/jobsweep --explain`, which runs jobsweep's own term audit on your stored postings. It shows how many stored postings each term matches and flags terms that match nothing or drop too much.
+6. **Turn on step 2d** in the daily job run with the command from step 4, without `--dry-run`. The run reads `{CONTEXT_DIR}/jobsweep/runs/jobsweep-YYYY-MM-DD.json`.
 
 ### What the run file holds
 
@@ -51,7 +58,7 @@ The index's 24-hour window misses anything it picked up while no sweep ran. So w
 
 `direct-boards.json` lists boards by name: Greenhouse, Ashby and Lever board slugs, and Workday career-site addresses. Use it to:
 - **Seed your token lists** for the daily run's free sweep: copy the Greenhouse slugs for companies you'd consider into `{CONTEXT_DIR}/greenhouse-tokens.json`, and Workday sites into `search-queries.md`.
-- **Or run jobsweep in free `direct` mode**, which reads each board yourself instead of through the paid index. Put the lists under `source.direct` in your config and set `source.mode: direct`. It is much slower: thousands of boards, and Workday is paged 20 postings at a time.
+- **Or run jobsweep in free `direct` mode**, which reads each board yourself instead of through the paid index. Put the lists under `source.direct` in your `config.local.yaml` and set `source.mode: direct`. It is much slower: thousands of boards, and Workday is paged 20 postings at a time.
 
 A few companies were left out of the shipped list. Rebuild it for a complete one.
 
@@ -70,4 +77,4 @@ The scripts in `board-discovery/` need Python with `requests`, plus `curl`. Run 
 python3 tools/jobsweep-addons/test_daily_sweep.py
 ```
 
-It runs the wrapper against a stand-in jobsweep: token handling, ledger keys, the run file, same-day merges, catch-up and bad inputs. jobsweep's own `tests_regression.py` covers jobsweep itself.
+It runs the wrapper against a stand-in jobsweep (token handling, ledger keys, the run file, same-day merges, catch-up and bad inputs), then checks that the real linked jobsweep reads your search from the work folder and keeps its database there. jobsweep's own `tests_regression.py` covers jobsweep itself.

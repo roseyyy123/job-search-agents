@@ -83,7 +83,7 @@ Aggregators block server-side requests aggressively; 403 after roughly one reque
 
 ### 2d. Optional: a market-wide index
 
-A token list can only check companies someone named. A hosted index of employer ATS boards, filtered by role instead of by company, can find the rest. If you add one (setup in `docs/market-index.md`; the repo's route is jobsweep with `tools/jobsweep-addons/daily_sweep.py`, run as `python3 tools/jobsweep-addons/daily_sweep.py --jobsweep-dir {JOBSWEEP_DIR} --token-file {CONTEXT_DIR}/secrets/apify_token.txt --ledger-index {CONTEXT_DIR}/ledger-index.json`, which writes `{JOBSWEEP_DIR}/runs/jobsweep-YYYY-MM-DD.json`):
+A token list can only check companies someone named. A hosted index of employer ATS boards, filtered by role instead of by company, can find the rest. If you add one (setup in `docs/market-index.md`; the repo's route is jobsweep with `tools/jobsweep-addons/daily_sweep.py`, run as `python3 tools/jobsweep-addons/daily_sweep.py --work-dir {CONTEXT_DIR}/jobsweep --token-file {CONTEXT_DIR}/secrets/apify_token.txt --ledger-index {CONTEXT_DIR}/ledger-index.json`, which writes `{CONTEXT_DIR}/jobsweep/runs/jobsweep-YYYY-MM-DD.json`):
 
 1. **Run it in a cloud workspace,** not on a laptop shell with a short command timeout; one sweep can take minutes.
 2. **Keep its API key in a secrets file outside the repo.** Never print, log, copy or quote it. Don't edit the tool's config during a run; propose search-term changes in the run file instead.

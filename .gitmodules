@@ -1,0 +1,4 @@
+[submodule "tools/jobsweep"]
+	path = tools/jobsweep
+	url = https://github.com/ybendiks/jobsweep
+	ignore = dirty

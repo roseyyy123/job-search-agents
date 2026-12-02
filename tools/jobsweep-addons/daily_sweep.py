@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
 """Daily-run wrapper around jobsweep (github.com/ybendiks/jobsweep).
 
-    python3 daily_sweep.py --jobsweep-dir <jobsweep folder> \
+    python3 daily_sweep.py --work-dir {CONTEXT_DIR}/jobsweep \
         --token-file {CONTEXT_DIR}/secrets/apify_token.txt \
         --ledger-index {CONTEXT_DIR}/ledger-index.json
+
+jobsweep's code comes from the linked folder tools/jobsweep (Yuris Bendiks's
+repo, pinned to a tested commit) unless --jobsweep-dir names another copy.
+Everything personal lives in --work-dir, outside the repo: config.local.yaml
+(your search), jobsweep's database and digests, and runs/.
 
 1. Reads the Apify token from --token-file into jobsweep's environment only.
    The token is never printed, logged or written anywhere else.
@@ -36,6 +41,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 NORM = HERE.parent / "norm.py"
+LINKED = HERE.parent / "jobsweep"     # git submodule of ybendiks/jobsweep
 
 CATCHUP_AFTER_HOURS = 26     # gap since the last good sweep that triggers 7d
 CATCHUP_LIMIT_FACTOR = 2.5   # row caps scale up on a catch-up run
@@ -81,22 +87,28 @@ def catchup_overlay(local_path: Path, runs: Path, gap_note: str) -> Path:
     return out
 
 
-def db_path(jdir: Path, local_path: Path) -> Path:
-    """jobsweep's database, as config.local.yaml (or its default) names it."""
+def db_path(wdir: Path, local_path: Path) -> Path:
+    """jobsweep's database, as config.local.yaml (or its default) names it.
+    jobsweep resolves it against the folder it runs in, which is --work-dir."""
     import yaml
     local = yaml.safe_load(local_path.read_text(encoding="utf-8")) or {}
     p = Path((local.get("output") or {}).get("db") or "jobsweep.sqlite3")
-    return p if p.is_absolute() else jdir / p
+    return p if p.is_absolute() else wdir / p
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--jobsweep-dir", required=True,
-                    help="your jobsweep folder (holds jobsweep.py and "
-                         "config.local.yaml)")
-    ap.add_argument("--token-file", required=True)
-    ap.add_argument("--ledger-index", required=True,
+    ap.add_argument("--work-dir", required=True,
+                    help="your private jobsweep folder, outside the repo: holds "
+                         "config.local.yaml, the database, digests/ and runs/")
+    ap.add_argument("--jobsweep-dir", default=str(LINKED),
+                    help="jobsweep's code (default: the linked tools/jobsweep)")
+    ap.add_argument("--token-file")
+    ap.add_argument("--ledger-index",
                     help="ledger-index.json from your context folder")
+    ap.add_argument("--explain", action="store_true",
+                    help="run jobsweep --explain on your stored postings and "
+                         "stop (no token or index call)")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-catchup", action="store_true",
                     help="always use the configured 24h window")
@@ -104,13 +116,24 @@ def main() -> int:
 
     jdir = Path(a.jobsweep_dir).resolve()
     if not (jdir / "jobsweep.py").exists():
-        print(f"jobsweep.py not found in {jdir}. jobsweep did not run.")
+        print(f"jobsweep.py not found in {jdir}. If this is the linked folder, "
+              f"run: git submodule update --init. jobsweep did not run.")
         return 3
-    local_path = jdir / "config.local.yaml"
+    wdir = Path(a.work_dir).resolve()
+    local_path = wdir / "config.local.yaml"
     if not local_path.exists():
         # Without it jobsweep silently runs its shipped example search.
-        print(f"config.local.yaml not found in {jdir}. Copy "
+        print(f"config.local.yaml not found in {wdir}. Copy "
               f"config.local.example.yaml there first. jobsweep did not run.")
+        return 3
+    base = [sys.executable, str(jdir / "jobsweep.py"),
+            "--config", str(jdir / "config.yaml")]
+    if a.explain:
+        return subprocess.run(base + ["--local", str(local_path), "--explain"],
+                              cwd=wdir).returncode
+    if not a.token_file or not a.ledger_index:
+        print("--token-file and --ledger-index are needed for a sweep. "
+              "jobsweep did not run.")
         return 3
     tf = Path(a.token_file)
     if not tf.exists():
@@ -125,15 +148,15 @@ def main() -> int:
         print(f"norm.py not found at {NORM}. jobsweep did not run.")
         return 3
 
-    runs = jdir / "runs"
+    runs = wdir / "runs"
     runs.mkdir(exist_ok=True)
     started = datetime.now(timezone.utc).isoformat()
     env = {**os.environ, "APIFY_TOKEN": token}
-    cmd = [sys.executable, str(jdir / "jobsweep.py"),
-           "--config", str(jdir / "config.yaml")]
+    cmd = list(base)
     if a.dry_run:
         cmd.append("--dry-run")
     window = "24h"
+    overlay = None
     if not a.no_catchup:
         prev = last_good_sweep(runs)
         gap_h = ((datetime.now(timezone.utc) - prev).total_seconds() / 3600
@@ -141,11 +164,12 @@ def main() -> int:
         if gap_h is None or gap_h > CATCHUP_AFTER_HOURS:
             note = (f"last good sweep {gap_h:.0f}h ago" if gap_h is not None
                     else "no earlier good sweep on record")
-            cmd += ["--local", str(catchup_overlay(local_path, runs, note))]
+            overlay = catchup_overlay(local_path, runs, note)
             window = "7d"
             print(f"CATCH-UP RUN: {note}; using timeRange 7d, caps x"
                   f"{CATCHUP_LIMIT_FACTOR}")
-    p = subprocess.run(cmd, cwd=jdir, env=env, capture_output=True, text=True,
+    cmd += ["--local", str(overlay or local_path)]
+    p = subprocess.run(cmd, cwd=wdir, env=env, capture_output=True, text=True,
                        timeout=900)
     log = (p.stdout + "\n" + p.stderr).replace(token, "[token]")
     print(log)
@@ -161,7 +185,7 @@ def main() -> int:
            if idx_path.exists() else {"urls": {}, "cts": {}})
 
     out = []
-    db = db_path(jdir, local_path)
+    db = db_path(wdir, local_path)
     if db.exists() and not a.dry_run:
         con = sqlite3.connect(db)
         con.row_factory = sqlite3.Row
