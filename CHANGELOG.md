@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-02: jobsweep add-ons
+
+- **jobsweep is now the main route for the market-wide index.** [jobsweep](https://github.com/ybendiks/jobsweep) is by Yuris Bendiks, under the MIT license; this repo doesn't copy it. `tools/jobsweep-addons/` adds a daily wrapper (token read from a file and never printed, ledger keys from `tools/norm.py`, a run file for step 2d, same-day merges, a 7-day catch-up after a missed day), a starter search, a list of about 8,800 public Greenhouse, Ashby, Lever and Workday boards, the scripts that rebuild it, and offline tests. Tested against jobsweep commit `aae1a5e`.
+- `tools/index_sweep.py` stays as the smaller option with no extra packages.
+
 ## 2026-12-01: released as job-search-agents
 
 - **New home.** The agents now live in this repository, started fresh with templates and placeholders only.

@@ -42,3 +42,8 @@ def norm_title(title: str) -> str:
 
 def company_title_key(company: str, title: str) -> str:
     return f"{norm_company(company)}|{norm_title(title)}"
+
+
+# Short names used by tools/jobsweep-addons/daily_sweep.py.
+nu = norm_url
+key = company_title_key

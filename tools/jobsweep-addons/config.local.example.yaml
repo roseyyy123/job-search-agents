@@ -1,0 +1,92 @@
+# Starter search for jobsweep (github.com/ybendiks/jobsweep).
+#
+# Copy this file into your jobsweep folder as config.local.yaml. jobsweep
+# merges it over its own config.yaml and its .gitignore keeps it private.
+# Your search terms and cities reveal your target, so never commit them.
+#
+# jobsweep here is the DISCOVERY layer: it finds roles at companies you never
+# listed. It does not apply your hard rules (your no-list, rejected reqs,
+# geography, comp floors). The daily job run applies those to the run file
+# that daily_sweep.py writes. Scoring here only orders the digest.
+#
+# COST: the index bills per row returned (about $12 per 1,000 rows in
+# December 2026). `limit` caps each track per run, so 100 + 75 rows is at most
+# about $2.10 a day. Expect far fewer once your filters are tight. Check
+# tracks_rows in runs/*.json weekly: a track that hits its cap is cutting
+# roles arbitrarily, so raise the cap (and know what it costs).
+# A catch-up run after a missed day widens to 7 days and raises caps 2.5x.
+
+source:
+  mode: indexed
+  indexed:
+    queries:
+      # Broad role-family titles, narrowed by WHERE rather than by title
+      # words. Narrow senior phrases miss senior seats with flat titles.
+
+      # ── Track 1: the role family anywhere in your region, all levels. ──
+      # Judge level locally and in the daily run, never at the API.
+      - name: region
+        input:
+          timeRange: "24h"
+          limit: 100
+          descriptionType: "text"
+          removeAgency: true
+          titleSearch:
+            ["technical program", "engineering program", "program management",
+             "tpm", "tpgm", "epm", "head of program", "program lead",
+             "program director", "technical product manager"]
+          titleExclusionSearch:
+            [intern, internship, "entry level", junior, coordinator,
+             assistant, "account executive", recruiter]
+          locationSearch: ["California"]      # your state or country, full name
+
+      # ── Track 2: remote, senior (10+ years as the index classifies it). ──
+      # A bare "program manager" is fine here: the experience gate removes
+      # most of its noise.
+      - name: remote-senior
+        input:
+          timeRange: "24h"
+          limit: 75
+          descriptionType: "text"
+          removeAgency: true
+          titleSearch:
+            ["technical program", "engineering program", "program management",
+             "program manager", "tpm", "tpgm", "head of program",
+             "program director"]
+          titleExclusionSearch:
+            [intern, internship, "entry level", junior, coordinator,
+             assistant, "account executive", recruiter]
+          aiWorkArrangementFilter: ["Remote Solely", "Remote OK"]
+          aiExperienceLevelFilter: ["10+"]
+          locationSearch: ["United States"]
+
+scoring:
+  title_strong_core:
+    ["technical program management", "technical program manager", tpm, tpgm,
+     "program management", "engineering program*", "program manager",
+     "technical product manager", "program director"]
+  title_strong_conditional: []
+  domain_exclusions: []
+  title_weak: ["engineering operations", "chief of staff"]
+  seniority:
+    [director, head, vp, "vice president", principal, distinguished,
+     "senior manager", "group manager", "senior staff", staff, sr]
+  # Whole-word title matches. Add titles you would never take.
+  exclude: [intern, internship, "entry level", coordinator, assistant]
+
+  # +1 when a posting mentions what sets you apart.
+  bonus_terms:
+    label: "your angle"
+    terms: ["replace", "with", "your", "differentiators"]
+
+  # Consulted only for on-site and hybrid roles. List cities you can commute
+  # to; never a state or country, which matches every city in it.
+  locations_ok: ["your city", "a nearby city"]
+  waive_location_titles: []
+  waive_location_salary: 100000000    # effectively never waive
+
+  threshold: 5
+
+output:
+  db: jobsweep.sqlite3
+  digest_dir: digests
