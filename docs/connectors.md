@@ -2,7 +2,7 @@
 
 | Agent | Needs | Optional |
 |---|---|---|
-| daily-job-run | Notion (tracker), file access to your context folder, web fetch | Claude in Chrome for browser-only careers sites and contact search; a hosted job index |
+| daily-job-run | Notion (tracker), file access to your context folder, web fetch | Claude in Chrome for browser-only careers sites and contact search; the market-wide index (an Apify account and Python 3, see [market-index.md](market-index.md)) |
 | application-packet | Notion, web fetch, file access or Google Drive and Docs for the resume copy | none |
 | application-followup-nudges | Notion, Gmail (drafts) | Claude in Chrome for LinkedIn messages |
 | interview-prep-autoprep | Google Calendar, Notion, context folder | Gmail |

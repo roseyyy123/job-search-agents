@@ -10,7 +10,7 @@ These were built and hardened on one real search. Every rule in them came from a
 
 ## Before you start
 
-Read [getting-started.md](docs/getting-started.md): what to connect (email, calendar, a LinkedIn session) and what to add (old resumes, reviews, people who know your work) makes the biggest difference to results. New users can run the [getting-started intake](templates/getting-started-intake.md) to fill in their context files in about 20 minutes.
+Check [what you need to run it](docs/what-you-need-to-run-it.md): an assistant that can run scheduled tasks, connect to Gmail, Calendar and Notion, and keep files between runs. Then read [getting-started.md](docs/getting-started.md): what to connect (email, calendar, a LinkedIn session) and what to add (old resumes, reviews, people who know your work) makes the biggest difference to results. New users can run the [getting-started intake](templates/getting-started-intake.md) to fill in their context files in about 20 minutes.
 
 ## Who it's for
 
@@ -30,7 +30,7 @@ Someone comfortable setting up scheduled tasks and connectors in an assistant su
 | [interview-prep-autoprep](skills/interview-prep-autoprep/SKILL.md) | Daily, late afternoon | If tomorrow has an interview, builds a prep packet from your story bank |
 | [morning-planner](skills/morning-planner/SKILL.md) | Optional, daily | A complete planner with every block nested, plus life admin, if you don't have one yet |
 
-Also: `templates/` (blank context files and the tracker schema), `examples/` (made-up output), `docs/`, and `optional/career-record/` (a structured record of your career with a permission model, if you want stricter control over what agents may say about you).
+Also: `templates/` (blank context files and the tracker schema), `examples/` (made-up output), `docs/`, `tools/` (the optional market-wide index script and the canonical normalizer), and `optional/career-record/` (a structured record of your career with a permission model, if you want stricter control over what agents may say about you).
 
 ```
                  your context folder (private, outside the repo)
@@ -52,8 +52,9 @@ Also: `templates/` (blank context files and the tracker schema), `examples/` (ma
 4. **Connect your tools.** See [docs/connectors.md](docs/connectors.md). Notion, Gmail, Google Calendar and file access cover the core.
 5. **Add the planner blocks to your daily planner.** Paste the shared rules once and the blocks you want, as [planner-blocks/README.md](planner-blocks/README.md) describes. No planner yet? Schedule `skills/morning-planner` instead.
 6. **Replace the placeholders** in the blocks and each SKILL.md with your values. They are listed below.
-7. **Schedule the daily job run and interview prep** as recurring tasks, in your time zone. Run the application packet on demand.
-8. **Run each one by hand first.** Read the run file and drafts. Check that the coverage numbers in the daily run match what the boards report before you trust it.
+7. **Optional: add the market-wide index.** Follow [docs/market-index.md](docs/market-index.md) to set up an Apify account, save its token privately, write your search and turn on step 2d of the daily run.
+8. **Schedule the daily job run and interview prep** as recurring tasks, in your time zone. Run the application packet on demand.
+9. **Run each one by hand first.** Read the run file and drafts. Check that the coverage numbers in the daily run match what the boards report before you trust it.
 
 ## Placeholders
 
@@ -68,7 +69,8 @@ Also: `templates/` (blank context files and the tracker schema), `examples/` (ma
 
 ## Known gaps
 
-- No hosted job index is included. The daily run calls public ATS endpoints and uses a browser for the rest. Step 2d says how to add an index of your own; keep its key out of the repo.
+- The market-wide index is optional and paid. Without it, the daily run checks only the companies you name, through free public ATS endpoints and a browser. See [docs/market-index.md](docs/market-index.md).
+- Built and run on Claude. ChatGPT and open-source setups are untested; see [what you need to run it](docs/what-you-need-to-run-it.md).
 - The skills assume one role family (technical program management) and senior levels. Change the queries and ranking in your context files for other searches.
 
 ## License

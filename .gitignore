@@ -12,3 +12,6 @@ packets/
 runs/
 .env
 .DS_Store
+secrets/
+index-config.json
+__pycache__/

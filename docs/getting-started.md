@@ -2,7 +2,7 @@
 
 The instructions in this repo are only as good as what your assistant can see. The same daily run gives generic results to someone who connected nothing, and sharp, well-targeted results to someone who connected their accounts and handed over their career history. This page covers what to connect and what to add, in order of payoff.
 
-New to all of this? Start with the [getting-started intake](../templates/getting-started-intake.md). It takes about 20 minutes and fills in most of your context files for you.
+First make sure your assistant can run these at all: see [what you need to run it](what-you-need-to-run-it.md). New to all of this? Start with the [getting-started intake](../templates/getting-started-intake.md). It takes about 20 minutes and fills in most of your context files for you.
 
 ## Required: without these, the core doesn't work
 

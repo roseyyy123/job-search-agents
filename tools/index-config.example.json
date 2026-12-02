@@ -1,0 +1,28 @@
+{
+  "_comment": "Copy to {CONTEXT_DIR}/index-config.json and edit. Each track is one paid API call; 'limit' caps rows, and so cost, per call. Locations use full names: 'City, State, Country'.",
+  "tracks": [
+    {
+      "name": "leadership-titles",
+      "input": {
+        "timeRange": "24h",
+        "limit": 100,
+        "titleSearch": ["Director Technical Program", "Head of Program", "Senior Manager Technical Program", "Principal Technical Program"],
+        "titleExclusionSearch": ["Intern", "Contract"],
+        "locationSearch": ["California, United States"],
+        "removeAgency": true
+      }
+    },
+    {
+      "name": "remote-senior",
+      "input": {
+        "timeRange": "24h",
+        "limit": 50,
+        "titleSearch": ["Technical Program Manager"],
+        "aiWorkArrangementFilter": ["Remote OK", "Remote Solely"],
+        "aiExperienceLevelFilter": ["10+"],
+        "locationSearch": ["United States"],
+        "removeAgency": true
+      }
+    }
+  ]
+}
