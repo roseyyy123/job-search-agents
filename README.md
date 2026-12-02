@@ -8,6 +8,10 @@ They draft only. Nothing here applies, submits, sends or messages anyone. You re
 
 These were built and hardened on one real search. Every rule in them came from a run that failed quietly; the [changelog](CHANGELOG.md) and [operating rules](docs/operating-rules.md) say which. For why this is open source rather than a product, read [why-not-a-startup.md](docs/why-not-a-startup.md).
 
+## Before you start
+
+Read [getting-started.md](docs/getting-started.md): what to connect (email, calendar, a LinkedIn session) and what to add (old resumes, reviews, people who know your work) makes the biggest difference to results. New users can run the [getting-started intake](templates/getting-started-intake.md) to fill in their context files in about 20 minutes.
+
 ## Who it's for
 
 Someone comfortable setting up scheduled tasks and connectors in an assistant such as Claude, who wants a search assistant that keeps everything in their own accounts. The skills were written for technical program management roles; the role family, levels and queries are yours to change.
@@ -43,7 +47,7 @@ Also: `templates/` (blank context files and the tracker schema), `examples/` (ma
 ## Set up your fork
 
 1. **Fork, then keep your data out of it.** Make a private folder outside the repo for your context files (`{CONTEXT_DIR}`) and one for outputs (`{PROJECTS_DIR}`). Read [docs/privacy.md](docs/privacy.md) first.
-2. **Fill in the templates.** Copy everything in `templates/` into `{CONTEXT_DIR}` and complete them: who you are, what you want now (level, pay floor and target, geography), how you work, how you write, which boards to sweep, and your story bank. `optional/career-record/story-intake.md` speeds up the story bank.
+2. **Fill in the templates.** Run the [getting-started intake](templates/getting-started-intake.md) with your assistant, or copy everything in `templates/` into `{CONTEXT_DIR}` and complete them by hand: who you are, what you want now (level, pay floor and target, geography), how you work, how you write, which boards to sweep, and your story bank. `optional/career-record/story-intake.md` speeds up the story bank.
 3. **Make the tracker.** Create a Notion database from [templates/tracker-schema.md](templates/tracker-schema.md), with the Status values and Phase formula exactly as written. Note its ID.
 4. **Connect your tools.** See [docs/connectors.md](docs/connectors.md). Notion, Gmail, Google Calendar and file access cover the core.
 5. **Add the planner blocks to your daily planner.** Paste the shared rules once and the blocks you want, as [planner-blocks/README.md](planner-blocks/README.md) describes. No planner yet? Schedule `skills/morning-planner` instead.

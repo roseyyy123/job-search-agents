@@ -4,6 +4,7 @@
 
 - **New home.** The agents now live in this repository, started fresh with templates and placeholders only.
 - **Planner blocks.** The main way to use this repo: shared rules plus four short blocks (job pipeline, follow-up nudges, interview check, replies owed) you paste into the daily planner you already run. The morning planner and the standalone follow-up nudges agent are now optional.
+- **Getting started.** `docs/getting-started.md` explains which access and files make the agents work best (email, calendar, a LinkedIn session, your connections, career history, references), and `templates/getting-started-intake.md` is a 20-minute intake that fills in the context files for a new user.
 - **New agent: application-packet.** Builds one tailored packet on request: fit check against level, geography and pay, a requirements map that names gaps instead of inventing qualifications, tailored resume copy, cover letter, warm path, and a tracker row. Drafts only.
 - **Tracker schema** is written out in `templates/tracker-schema.md`, including the Status vocabulary and Phase formula.
 - **Docs added:** operating rules, privacy, connectors, and a memo on why this is open source rather than a product.

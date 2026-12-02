@@ -9,3 +9,5 @@
 | morning-planner | Notion (tracker), Google Calendar, Gmail (read, plus follow-up drafts), file access | Claude in Chrome for LinkedIn messages (opening a thread marks it read); macOS Messages database with Full Disk Access for texts |
 
 All Gmail use is drafts only. Nothing in this repo sends.
+
+Which of these matter most, and what else to give your assistant (a LinkedIn session, your connections, career history), is in [getting-started.md](getting-started.md).
