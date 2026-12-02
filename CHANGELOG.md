@@ -4,6 +4,7 @@
 
 - **jobsweep is now the main route for the market-wide index.** [jobsweep](https://github.com/ybendiks/jobsweep) is by Yuris Bendiks, under the MIT license. It is linked at `tools/jobsweep` (a git submodule pinned to commit `aae1a5e`), not copied, and Dependabot opens a pull request whenever his repo moves ahead. Your search, database and run files live in a private work folder outside the repo. `tools/jobsweep-addons/` adds a daily wrapper (token read from a file and never printed, ledger keys from `tools/norm.py`, a run file for step 2d, same-day merges, a 7-day catch-up after a missed day), a starter search, a list of about 8,800 public Greenhouse, Ashby, Lever and Workday boards, the scripts that rebuild it, and tests, including a check against the real linked jobsweep.
 - `tools/index_sweep.py` stays as the smaller option with no extra packages.
+- **Cold-start test.** `docs/cold-start-test.md` is a nine-stage check that a new user can get set up from the repo alone, for trying it on a new assistant.
 
 ## 2026-12-01: released as job-search-agents
 

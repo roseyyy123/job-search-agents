@@ -70,7 +70,7 @@ Also: `templates/` (blank context files and the tracker schema), `examples/` (ma
 ## Known gaps
 
 - The market-wide index is optional and paid. Without it, the daily run checks only the companies you name, through free public ATS endpoints and a browser. jobsweep's free direct mode can read the shipped list of about 8,800 boards instead, but slowly. See [docs/market-index.md](docs/market-index.md).
-- Built and run on Claude. ChatGPT and open-source setups are untested; see [what you need to run it](docs/what-you-need-to-run-it.md).
+- Built and run on Claude. ChatGPT and open-source setups are untested; see [what you need to run it](docs/what-you-need-to-run-it.md). To test one, follow the [cold-start test](docs/cold-start-test.md).
 - The skills assume one role family (technical program management) and senior levels. Change the queries and ranking in your context files for other searches.
 
 ## License
