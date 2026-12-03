@@ -1,0 +1,22 @@
+name: Question
+description: Ask how to set up, configure or use the agents.
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: Please leave personal details out (resumes, contacts, pay figures, tracker rows).
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+    validations:
+      required: true
+  - type: input
+    id: assistant
+    attributes:
+      label: Which assistant and plan are you using?
+      placeholder: e.g. Claude Pro, ChatGPT Plus
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you've tried or read so far

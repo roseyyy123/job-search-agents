@@ -1,0 +1,20 @@
+name: Idea
+description: Suggest a feature, a new role type, another assistant, or a way to make setup lighter.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would it solve?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else (your role type, assistant, what you use today)

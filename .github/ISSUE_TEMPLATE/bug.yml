@@ -1,0 +1,43 @@
+name: Bug or quiet failure
+description: Something broke, or a run reported success but missed something.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Quiet failures are the most useful reports. Please leave personal details out (resumes, contacts, pay figures, tracker rows, tokens).
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      options:
+        - daily-job-run
+        - interview-prep-autoprep
+        - application-packet
+        - application-followup-nudges
+        - morning-planner
+        - a planner block
+        - jobsweep add-ons or index
+        - setup or docs
+        - something else
+    validations:
+      required: true
+  - type: input
+    id: assistant
+    attributes:
+      label: Which assistant and plan?
+      placeholder: e.g. Claude Pro, ChatGPT Plus
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: What the run file, drafts or tracker showed. Paste the relevant lines with personal details removed.
+    validations:
+      required: true
