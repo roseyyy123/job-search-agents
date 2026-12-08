@@ -202,7 +202,7 @@ Per pick, people search filtered to that company, 1st + 2nd degree. Surface refe
 
 ## STEP 6 — Materials for the strongest pick
 
-Tailored resume summary plus reworded bullets, and a short cover letter in your voice per `writing-voice.md`. **Start from one baseline resume, `{BASE_RESUME}`, for every role, IC or Director+.** Read it fresh each run, comments included, since you edit it directly, and never edit the baseline from the daily run. List superseded resume versions in `about-me.md` so the run never picks one up.
+Tailored resume summary plus reworded bullets, and a short cover letter in your voice per `writing-voice.md`. **Start from one baseline resume, `{BASE_RESUME}`, for every role, IC or Director+.** Read it fresh each run, comments included, since you edit it directly, and never edit the baseline from the daily run. List superseded resume versions in `about-me.md` so the run never picks one up. Lay out the tailored resume and cover letter as in `templates/documents/resume.md` and `templates/documents/cover-letter.md`.
 
 If your baseline carries a scope line under a role (for example "Director-level scope"), keep that scope language when tailoring, and **never turn a scope line into a claimed title.** When you have confirmed a figure (a lift, a cost saving), quote only the confirmed version; record retired figures in `about-me.md` so they never come back.
 
@@ -224,7 +224,7 @@ If your baseline carries a scope line under a role (for example "Director-level 
 
 **Tracker:** create one page for **every role this run marks `shortlisted`**, not only net-new picks. If a shortlisted role already has a row, update it rather than creating a second.
 
-Put long-form material in the **page body**, not a Notes cell: why it fits, watch-outs, outreach drafts, tailored bullets, cover letter.
+Put long-form material in the **page body**, not a Notes cell: why it fits, watch-outs, outreach drafts, tailored bullets, cover letter. `templates/documents/application-packet.md` shows the layout.
 
 **Tracker properties.** Create the Notion database with these properties; every skill in this repo reads them:
 

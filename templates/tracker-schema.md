@@ -24,6 +24,8 @@ Every skill reads this database. Create it before the first run and put its data
 
 Applying (Reviewed), Ready to Apply, Applied, Recruiter Screen, Interviewing, Offer, Accepted, Rejected, Not Interested, Passed on me, Closed
 
+You can add your own closed statuses (for example, Rejected without contact). List them in `current-focus.md` so the planner skips them too.
+
 Copy the live list into `current-focus.md`. The skills match it exactly, so a renamed option silently matches nothing.
 
 | Status | Means |

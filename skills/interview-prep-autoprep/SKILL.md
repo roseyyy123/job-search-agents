@@ -20,7 +20,7 @@ STEP 1.5 — FIND THE SOURCE OF TRUTH AND CHECK FOR EXISTING PREP FIRST.
 - Do NOT write a new markdown packet and do NOT append to the superseded markdown file.
 - Read the Doc first, comments included, and your own notes in the interviewer tabs.
 - Edit the same Doc in place, guarding each edit with the Doc's latest revision and passing the tab on every request. Never restructure, delete or rewrite existing content or your notes.
-- Add only what is genuinely new since the Doc was last updated, as a short dated section ("Update YYYY-MM-DD (prep run)") at the end of the relevant tab: the interviewer's tab for interviewer-specific news (a confirmed name or title, a changed time slot), the Overview tab for loop-wide changes (logistics, req changes, company news). Match the Doc's existing style.
+- Add only what is genuinely new since the Doc was last updated, as a short dated section ("Update YYYY-MM-DD (prep run)") at the end of the relevant tab: the interviewer's tab for interviewer-specific news (a confirmed name or title, a changed time slot), the Overview tab for loop-wide changes (logistics, req changes, company news). Match the Doc's existing style (for example, Heading 2 for the section title, then normal text and bullets).
 - If nothing has changed, say so in one line and make no edit.
 
 (b) MARKDOWN PACKETS (when no Google Doc is the source of truth). Look in {PROJECTS_DIR} for any `interview-prep-*` file matching this company and date, including variants with a role qualifier in the filename. For a follow-up round with the same interviewer, also look for the previous round's packet and any notes from that round (search Drive for the interviewer's name). If one already exists:
@@ -33,7 +33,7 @@ STEP 2 — Load context and voice:
 - {CONTEXT_DIR}/current-focus.md and work-preferences.md (follow any standing rules there about prep packets and Gmail drafts)
 - {CONTEXT_DIR}/writing-voice.md
 - {CONTEXT_DIR}/interview-story-bank.md (reusable STAR library; pull from it rather than inventing stories). Honour its **freshness ledger**: it records who has already heard which story. Do not send anyone into a room with a story that interviewer's panel already got, unless you flag it and give a new detail to add. Use its standard "why are you looking" answer, tailored to this company and role.
-- Match the structure and depth of prior packets in {PROJECTS_DIR}.
+- Follow the layout in `templates/documents/interview-prep-packet.md`, and match the depth of prior packets in {PROJECTS_DIR}.
 
 STEP 3 — Research each interview (Claude in Chrome, signed in, where a page needs it):
 - COMPANY- AND RECRUITER-SUPPLIED PREP MATERIAL FIRST. Look in {PROJECTS_DIR} for files like `{company}-loop-recruiter-prep-*.md` and in Gmail for recruiter prep emails and attachments for this loop. Fully read every source they point to: loop guides, values or culture decks, recommended blog posts, founder or CEO posts, and videos (transcripts or captions where available). Also read the company's own published mission, values and recent news. If a source can't be opened (login wall, no transcript), record that in the packet; do not skip it silently or guess its content.

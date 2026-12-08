@@ -48,6 +48,7 @@ Both test scripts should end with every check passing. They run offline, with no
 | Placeholder | What to put |
 |---|---|
 | `{YOUR_NAME}`, `{YOUR_EMAIL}` | Your name and the address drafts go to |
+| `{YOUR_PHONE}`, `{YOUR_LINKEDIN}`, `{YOUR_CITY}` | Contact lines in the resume and cover letter templates |
 | `{TIMEZONE}` | Your time zone |
 | `{CONTEXT_DIR}`, `{PROJECTS_DIR}` | Your private context and output folders |
 | `{TRACKER_DB_ID}` | Your Notion tracker database |
@@ -104,14 +105,12 @@ There are two layers.
 
 **Agents** run on their own schedule because they take minutes:
 
-> **Check after the Cowork sync:** these rows describe the agents as they were on Dec 2. Update them once your current changes are in the repo.
-
 | Agent | When it runs | What it does |
 |---|---|---|
 | [daily-job-run](skills/daily-job-run/SKILL.md) | Weekday mornings | Sweeps boards, dedups against the ledger, ranks, verifies pay, drafts outreach and materials, updates the tracker |
 | [interview-prep-autoprep](skills/interview-prep-autoprep/SKILL.md) | Late afternoon | If tomorrow has an interview, builds a prep packet from your story bank |
 | [application-packet](skills/application-packet/SKILL.md) | When you ask | One posting: fit check, requirements map, tailored resume copy, cover letter, warm path, tracker row |
-| [application-followup-nudges](skills/application-followup-nudges/SKILL.md) | Optional | The nudges block as its own agent, if you have no planner. Don't run both |
+| [application-followup-nudges](skills/application-followup-nudges/SKILL.md) | Optional | The nudges block as its own agent. The morning planner already covers it, so run one or the other |
 | [morning-planner](skills/morning-planner/SKILL.md) | Optional, daily | A full planner with every block built in, if you don't have one |
 
 A few design choices hold it together:
@@ -124,9 +123,7 @@ A few design choices hold it together:
 
 The optional market-wide index uses [jobsweep](https://github.com/ybendiks/jobsweep) by Yuris Bendiks, linked at `tools/jobsweep` and pinned to a tested version. The add-ons in [tools/jobsweep-addons](tools/jobsweep-addons/README.md) run it daily, tag each result with ledger keys, and catch up after a missed day. GitHub opens a pull request when his repo moves ahead.
 
-> **Check after the Cowork sync:** if your Cowork changes touch jobsweep or its search, update this paragraph and the add-ons.
-
-`templates/` has blank context files, `examples/` has made-up output, and `optional/career-record/` is a stricter record of your career with a permission model for what agents may say about you.
+`templates/` has blank context files and the tracker schema, and `templates/documents/` has resume, cover letter, application packet and interview prep layouts that the agents follow. `examples/` has made-up output, and `optional/career-record/` is a stricter record of your career with a permission model for what agents may say about you.
 
 ## 4. Questions, feedback and ideas
 
