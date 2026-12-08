@@ -32,20 +32,20 @@ STEP 4 — Requirements map.
 - If two of your sources disagree on a number, don't use it anywhere until it's resolved, and list it under Open questions.
 
 STEP 5 — Tailored resume.
-- Copy the base resume (never edit the original). Rewrite the summary and reorder or reword bullets to match the posting's own terms where your records support them.
+- Copy the base resume (never edit the original). The layout is in `templates/documents/resume.md`. Rewrite the summary and reorder or reword bullets to match the posting's own terms where your records support them.
 - Keep it parse-safe for ATS: plain headings, no tables or text boxes for content, standard section names.
 - Follow the length and style rules in `writing-voice.md`.
 - End with a short coverage note: posting terms you matched, and terms you left out because nothing backs them.
 
 STEP 6 — Cover letter.
-- In your voice per `writing-voice.md`, one page at most. If a letter for this req already exists, update it rather than writing a new one.
+- In your voice per `writing-voice.md`, one page at most, laid out as in `templates/documents/cover-letter.md`. If a letter for this req already exists, update it rather than writing a new one.
 - Name a referral only if the tracker's Warm Path field shows the referral was actually made.
 
 STEP 7 — Warm path.
 - From the tracker's Warm Path field and the contacts approach in `current-focus.md`, name the best person to ask, why them, and draft the ask. Never propose a route recorded as dead or do-not-contact. Re-verify any contact recorded more than a few weeks ago.
 
 STEP 8 — Save and record.
-- Save the packet to {PROJECTS_DIR}/packet-<company>-<title>-<reqid>.md (or as docs in your drive, per `work-preferences.md`).
+- Lay the packet out as in `templates/documents/application-packet.md`. Save it to {PROJECTS_DIR}/packet-<company>-<title>-<reqid>.md (or as docs in your drive, per `work-preferences.md`).
 - Create or update the tracker row: Status "Ready to Apply" (never downgrade a hand-set Status), Comp Verified only if the band came from the employer's page, Next Action starting `NOT VERIFIED` if anything above is unconfirmed, a link to the packet. Append to Notes and Warm Path; never replace them.
 - Append the posting to the dedup ledger with status `shortlisted`.
 

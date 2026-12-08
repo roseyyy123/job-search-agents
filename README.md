@@ -30,7 +30,7 @@ Someone comfortable setting up scheduled tasks and connectors in an assistant su
 | [interview-prep-autoprep](skills/interview-prep-autoprep/SKILL.md) | Daily, late afternoon | If tomorrow has an interview, builds a prep packet from your story bank |
 | [morning-planner](skills/morning-planner/SKILL.md) | Optional, daily | A complete planner with every block nested, plus life admin, if you don't have one yet |
 
-Also: `templates/` (blank context files and the tracker schema), `examples/` (made-up output), `docs/`, `tools/` (the canonical normalizer; [jobsweep](https://github.com/ybendiks/jobsweep) by Yuris Bendiks, linked at `tools/jobsweep`, with add-ons for the optional market-wide index; and a smaller index script), and `optional/career-record/` (a structured record of your career with a permission model, if you want stricter control over what agents may say about you).
+Also: `templates/` (blank context files, the tracker schema, and resume, cover letter and packet layouts in `templates/documents/`), `examples/` (made-up output), `docs/`, `tools/` (the canonical normalizer; [jobsweep](https://github.com/ybendiks/jobsweep) by Yuris Bendiks, linked at `tools/jobsweep`, with add-ons for the optional market-wide index; and a smaller index script), and `optional/career-record/` (a structured record of your career with a permission model, if you want stricter control over what agents may say about you).
 
 ```
                  your context folder (private, outside the repo)
@@ -61,6 +61,7 @@ Also: `templates/` (blank context files and the tracker schema), `examples/` (ma
 | Placeholder | What to put |
 |---|---|
 | `{YOUR_NAME}`, `{YOUR_EMAIL}` | Your name and the address drafts go to |
+| `{YOUR_PHONE}`, `{YOUR_LINKEDIN}`, `{YOUR_CITY}` | Contact lines in the resume and cover letter templates (`templates/documents/`) |
 | `{TIMEZONE}` | Your time zone |
 | `{CONTEXT_DIR}`, `{PROJECTS_DIR}` | Your private context and output folders |
 | `{TRACKER_DB_ID}` | Your Notion tracker database |
